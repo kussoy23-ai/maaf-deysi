@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maaf Untuk Deysi</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ffdce5, #fff0f5, #ffe4e1);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 700px;
+      text-align: center;
+      background: rgba(255,255,255,0.9);
+      padding: 40px;
+      border-radius: 30px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+      z-index: 10;
+      animation: fadeIn 2s ease;
+    }
+
+    h1 {
+      color: #d63384;
+      font-size: 2.7rem;
+      margin-bottom: 20px;
+    }
+
+    .heart-main {
+      font-size: 4rem;
+      animation: pulse 1.5s infinite;
+      margin-bottom: 20px;
+    }
+
+    p {
+      color: #444;
+      font-size: 1.15rem;
+      line-height: 1.9;
+      margin-bottom: 15px;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 14px 32px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 30px;
+      background: #d63384;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      transform: scale(1.07);
+      background: #b0256b;
+    }
+
+    #finalMessage {
+      display: none;
+      margin-top: 25px;
+      font-size: 1.3rem;
+      color: #d63384;
+      font-weight: bold;
+      animation: fadeIn 2s ease;
+    }
+
+    .falling-heart {
+      position: absolute;
+      top: -20px;
+      color: rgba(255, 51, 102, 0.75);
+      animation: fall linear forwards;
+      z-index: 1;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+      }
+    }
+
+    @keyframes pulse {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .glow {
+      animation: glowEffect 2s infinite alternate;
+    }
+
+    @keyframes glowEffect {
+      from {
+        text-shadow: 0 0 5px #ff99bb;
+      }
+      to {
+        text-shadow: 0 0 20px #ff4d88;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1 class="glow">Untuk Deysi ❤️</h1>
+    <div class="heart-main">💖</div>
+
+    <p>
+      Sayang, aku sadar masalah kecil tentang emoji kemarin
+      membuat kamu kecewa dan terluka.
+    </p>
+
+    <p>
+      Aku benar-benar minta maaf karena sudah membuat hatimu tidak nyaman.
+      Mungkin bagiku terlihat sederhana, tapi perasaan kamu sangat berarti buat aku.
+    </p>
+
+    <p>
+      Aku menyesal karena membuat kamu sedih,
+      padahal yang aku inginkan hanya melihat kamu bahagia.
+      Aku harap kamu bisa membuka hati untuk memaafkan aku.
+    </p>
+
+    <button id="forgiveBtn" onclick="forgiveMe()">Klik jika kamu mau memaafkanku</button>
+
+    <div id="finalMessage">
+      Aku sayang kamu, Deysi... lebih dari kata-kata yang bisa aku jelaskan ❤️
+    </div>
+  </div>
+
+  <script>
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.innerHTML = "❤";
+      heart.style.position = "fixed";
+      heart.style.top = "-20px";
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.color = "rgba(255, 51, 102, 0.7)";
+      heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+      heart.style.zIndex = "1";
+
+      document.body.appendChild(heart);
+
+      let pos = -20;
+      const fall = setInterval(() => {
+        pos += 3;
+        heart.style.top = pos + "px";
+        if (pos > window.innerHeight) {
+          clearInterval(fall);
+          heart.remove();
+        }
+      }, 30);
+    }
+
+    setInterval(createHeart, 300);
+
+    function forgiveMe() {
+      document.getElementById("finalMessage").style.display = "block";
+
+      const btn = document.getElementById("forgiveBtn");
+      btn.innerHTML = "Aku janji akan lebih baik ❤️";
+      btn.disabled = true;
+      btn.style.background = "#ff6699";
+
+      playMelody();
+    }
+
+    function playMelody() {
+      try {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const melody = [261.63, 329.63, 392.00, 440.00, 392.00, 329.63, 523.25];
+        let now = audioCtx.currentTime;
+
+        melody.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          osc.type = "sine";
+          osc.frequency.value = freq;
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          gain.gain.setValueAtTime(0.0001, now + i * 0.4);
+          gain.gain.exponentialRampToValueAtTime(0.2, now + i * 0.4 + 0.05);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.4 + 0.35);
+
+          osc.start(now + i * 0.4);
+          osc.stop(now + i * 0.4 + 0.35);
+        });
+      } catch (e) {
+        console.log("Audio gagal dijalankan");
+      }
+    }
+  </script>
+
+</body>
+</html>
